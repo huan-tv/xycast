@@ -70,7 +70,8 @@ hippy-tv         Native 层运行库，基于 Hippy 2.8.2 针对电视设备优�
 
 ```
 xycast/
-├── index.html        产品首页（简体 / 繁体 / English 三语可切换）
+├── index.html        产品首页（中文 / 日本語 / English 三语可切换）
+├── assets/           首页配图
 ├── README.md         简体中文说明（本文件）
 ├── README.en.md      English README
 ├── spi/              插件 SPI 契约，纯 Java 无 Android 依赖 + JVM 自检

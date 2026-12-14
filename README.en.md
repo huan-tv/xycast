@@ -70,7 +70,8 @@ Decision rules: [docs/scope.md](docs/scope.md).
 
 ```
 xycast/
-├── index.html       Product page (Simplified Chinese / Traditional Chinese / English)
+├── index.html       Product page (Chinese / Japanese / English)
+├── assets/          Images used by the product page
 ├── README.md        Simplified Chinese README
 ├── README.en.md     English README (this file)
 ├── spi/             Plugin SPI contract, plain Java, no Android dependency + JVM self-check
