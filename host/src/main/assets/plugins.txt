@@ -1,0 +1,11 @@
+# One candidate per line. Blank lines and lines starting with # are ignored.
+#
+# v0.1.0 lists classes by hand: the host ships plugins inside its own APK, so there is nothing
+# to scan and the boot path stays readable. A dex / separate-APK scanner arrives later behind
+# the same PluginRegistry API.
+
+tv.xytp.receiver.plugins.EchoModule
+
+# Deliberately wrong on purpose: proves a broken entry is reported in the plugin list instead of
+# crashing boot. Remove it once you add real plugins.
+tv.xytp.receiver.plugins.MissingSample

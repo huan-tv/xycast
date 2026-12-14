@@ -73,24 +73,42 @@ xycast/
 ├── index.html       Product page (Simplified Chinese / Traditional Chinese / English)
 ├── README.md        Simplified Chinese README
 ├── README.en.md     English README (this file)
+├── spi/             Plugin SPI contract, plain Java, no Android dependency + JVM self-check
+├── host/            TV receiver host skeleton, builds to an installable APK
 ├── docs/scope.md    Open-source scope rules
+├── docs/host.md     Host skeleton notes, and why it does not link the engine
+├── gradle/wrapper   Gradle 8.9 wrapper
+├── settings.gradle · build.gradle · gradle.properties
 ├── LICENSE          Apache License 2.0
 ├── NOTICE           Upstream and third-party notices
 ├── TRADEMARK.md     Trademark and brand usage
 └── CONTRIBUTING.md  Contribution guide
 ```
 
-> This is a placeholder repo: `host/`, `spi/` and `samples/` land with v0.1.0. There is no usable code yet.
+## Build
+
+```bash
+# JDK 17–21 required; the first build pulls Gradle 8.9 and AGP 8.6.1
+./gradlew :spi:selfCheck :host:assembleDebug
+adb install -r host/build/outputs/apk/debug/host-debug.apk
+adb shell am start -n tv.xytp.receiver/.ReceiverActivity
+```
+
+Point `local.properties` at your Android SDK (`sdk.dir=…`); the file is git-ignored and never committed.
+
+**No device needed to verify the contract**: `:spi:selfCheck` runs 14 registration rules on a plain JVM (duplicate id, missing annotation, kind mismatch, minSpi too high, missing no-arg constructor and more). Break any of them and the build fails.
+
+The v0.1.0 host links no engine artifact: `Engine` lives in `host/` and `NoopEngine` exercises the `mount → start` chain and prints its trace. Plugging in QuickTVUI means adding a module that implements `Engine`; `host/` does not change — see [docs/host.md](docs/host.md).
 
 ## Roadmap
 
 - [x] Repository created with the open-source scope stated
 - [ ] Ownership audit: classify existing modules as open candidate / closed / never open
-- [ ] Receiver Host skeleton that compiles and runs (v0.1.0)
-- [ ] SPI contract frozen, with a semantic-versioning promise (v0.1.0)
-- [ ] Sample bundle loads end to end (v0.1.0)
+- [x] Receiver Host skeleton that compiles and runs (v0.1.0)
+- [ ] SPI contract frozen, with a semantic-versioning promise (v0.1.0, pending validation by a real plugin)
+- [ ] Sample bundle loads end to end (v0.1.0, validation passes; script execution waits for an engine)
 - [ ] QR pairing protocol spec published (v0.2.0)
-- [ ] Move from private to public (after v0.1.0)
+- [ ] Move from private to public
 
 ## Licence and contribution
 

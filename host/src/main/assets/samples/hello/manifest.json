@@ -1,0 +1,7 @@
+{
+  "id": "tv.xytp.sample.hello",
+  "name": "Hello Bundle",
+  "version": "0.1.0",
+  "entry": "index.js",
+  "minSpi": 1
+}

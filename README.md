@@ -70,25 +70,43 @@ hippy-tv         Native 层运行库，基于 Hippy 2.8.2 针对电视设备优�
 
 ```
 xycast/
-├── index.html       产品首页（简体 / 繁体 / English 三语可切换）
-├── README.md        简体中文说明（本文件）
-├── README.en.md     English README
-├── docs/scope.md    开源边界判定规则
-├── LICENSE          Apache License 2.0
-├── NOTICE           上游与第三方声明
-├── TRADEMARK.md     商标与品牌使用
-└── CONTRIBUTING.md  贡献指南
+├── index.html        产品首页（简体 / 繁体 / English 三语可切换）
+├── README.md         简体中文说明（本文件）
+├── README.en.md      English README
+├── spi/              插件 SPI 契约，纯 Java 无 Android 依赖 + JVM 自检
+├── host/             电视端宿主骨架，产出可安装的 APK
+├── docs/scope.md     开源边界判定规则
+├── docs/host.md      宿主骨架说明、为什么不依赖引擎
+├── gradle/wrapper    Gradle 8.9 wrapper
+├── settings.gradle · build.gradle · gradle.properties
+├── LICENSE           Apache License 2.0
+├── NOTICE            上游与第三方声明
+├── TRADEMARK.md      商标与品牌使用
+└── CONTRIBUTING.md   贡献指南
 ```
 
-> 当前为占位仓：`host/`、`spi/`、`samples/` 随 v0.1.0 一并建立，尚无可用代码。
+## 构建
+
+```bash
+# 需要 JDK 17–21；首次构建会自动拉取 Gradle 8.9 与 AGP 8.6.1
+./gradlew :spi:selfCheck :host:assembleDebug
+adb install -r host/build/outputs/apk/debug/host-debug.apk
+adb shell am start -n tv.xytp.receiver/.ReceiverActivity
+```
+
+`local.properties` 指向本机 Android SDK（`sdk.dir=…`，已在 `.gitignore` 中，不会进仓）。
+
+**不上设备也能验证**：`:spi:selfCheck` 在普通 JVM 上跑 14 条注册规则（重复 id、缺注解、kind 不符、minSpi 过高、无无参构造等），任何一条被破坏都会让构建失败。
+
+v0.1.0 的宿主不依赖任何引擎产物：`Engine` 接口在 `host/`，`NoopEngine` 把 `mount → start` 链路跑通并打印轨迹。接 QuickTVUI 时新增一个模块实现 `Engine`，`host/` 无需改动——原因见 [docs/host.md](docs/host.md)。
 
 ## 路线图
 
 - [x] 建仓与开源边界声明
 - [ ] 归属审计：现有模块标为开源候选 / 闭源 / 永不开源
-- [ ] Receiver Host 骨架，可编译运行（v0.1.0）
-- [ ] SPI 契约冻结，给出语义化版本承诺（v0.1.0）
-- [ ] 示例 bundle 跑通加载链路（v0.1.0）
+- [x] Receiver Host 骨架，可编译运行（v0.1.0）
+- [ ] SPI 契约冻结，给出语义化版本承诺（v0.1.0，待真实插件验证后定稿）
+- [ ] 示例 bundle 跑通加载链路（v0.1.0，目前校验通过，脚本执行待接引擎）
 - [ ] 扫码配对协议规范公开（v0.2.0）
 - [ ] 由私有转公开（v0.1.0 之后）
 

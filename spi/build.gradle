@@ -1,0 +1,23 @@
+// Pure-Java contract module: no Android dependency on purpose.
+// Tooling, CI checks and desktop tests can compile against it without an SDK.
+plugins {
+    id 'java-library'
+}
+
+java {
+    // Java 11 is the floor AGP 8 compiles cleanly against; the bytecode is desugared for the
+    // Android 4.4 floor, so this says nothing about which devices are supported.
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+// Contract self-check. Runs on a plain JVM — no device, no SDK, no emulator — so CI can prove
+// that registration rules still hold after any change to this module.
+tasks.register('selfCheck', JavaExec) {
+    description = 'Runs the SPI contract self-check on a plain JVM.'
+    group = 'verification'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'tv.xytp.spi.SelfCheck'
+}
+
+check.dependsOn 'selfCheck'
