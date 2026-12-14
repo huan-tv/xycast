@@ -123,4 +123,4 @@ v0.1.0 的宿主不依赖任何引擎产物：`Engine` 接口在 `host/`，`Noop
 
 ---
 
-产品官网：<https://xytp.tv> · 联系：`huan-tv` 组织
+产品官网：<https://xytp.tv> · 联系：<houguangmin@huan.tv>

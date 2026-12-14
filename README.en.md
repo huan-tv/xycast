@@ -123,4 +123,4 @@ The v0.1.0 host links no engine artifact: `Engine` lives in `host/` and `NoopEng
 
 ---
 
-Product site: <https://xytp.tv> · Contact: the `huan-tv` organisation
+Product site: <https://xytp.tv> · Contact: <houguangmin@huan.tv>

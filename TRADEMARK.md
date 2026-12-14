@@ -23,7 +23,7 @@ Apache License 2.0 仅授予著作权许可，**不授予商标权**（见第 6 
 
 ## 需要授权
 
-商业集成、OEM 预装、以「小柚投屏 / xycast」名义分发，需联系 `huan-tv` 取得书面许可。
+商业集成、OEM 预装、以「小柚投屏 / xycast」名义分发，需联系 `huan-tv`（<houguangmin@huan.tv>）取得书面许可。
 
 ---
 
