@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,21 +48,40 @@
     backdrop-filter:saturate(140%) blur(8px);
     border-bottom:1px solid var(--line);
   }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
   .brand{display:flex;align-items:baseline;gap:9px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
   .brand span.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;transform:translateY(-3px)}
   .brand em{font-style:normal;font-size:.82rem;color:var(--muted);font-weight:400;letter-spacing:.06em}
+  .nav-right{display:flex;align-items:center;gap:22px}
   .nav-links{display:flex;gap:22px;font-size:.9rem}
   .nav-links a{color:var(--ink-2)}
   .nav-links a:hover{color:var(--accent)}
-  @media (max-width:760px){ .nav-links{display:none} }
+
+  /* 语言切换 */
+  .lang{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden}
+  .lang button{
+    appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:inherit;font-size:.78rem;line-height:1.5;padding:5px 10px;color:var(--ink-2);
+    letter-spacing:.02em;transition:background .15s,color .15s;
+  }
+  .lang button + button{border-left:1px solid var(--line)}
+  .lang button:hover{color:var(--accent);background:var(--accent-soft)}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+  .lang button[aria-pressed="true"]:hover{background:#0c6644;color:#fff}
+  .lang button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  @media (max-width:820px){ .nav-links{display:none} }
+  @media (max-width:420px){
+    .brand em{display:none}
+    .lang button{padding:5px 8px;font-size:.75rem}
+  }
 
   section{padding:74px 0}
   .section-head{max-width:660px;margin-bottom:38px}
   .section-head p{color:var(--muted);margin-top:12px}
 
   .hero{padding:84px 0 64px;border-bottom:1px solid var(--line)}
-  .hero h1{font-size:clamp(2rem,4.6vw,3.1rem);max-width:16em}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.1rem);max-width:18em}
   .hero h1 b{color:var(--accent);font-weight:600}
   .hero .lead{margin-top:20px;font-size:1.06rem;color:var(--ink-2);max-width:38em}
   .hero .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
@@ -168,14 +187,21 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <div class="brand"><span class="dot"></span>小柚投屏 <em>xycast</em></div>
-    <nav class="nav-links">
-      <a href="#basic">基础能力</a>
-      <a href="#features">特色功能</a>
-      <a href="#hotel">酒店版</a>
-      <a href="#spec">规格清单</a>
-      <a href="#quicktvui">QuickTVUI</a>
-    </nav>
+    <div class="brand"><span class="dot"></span><span data-i18n="brand.name">小柚投屏</span> <em>xycast</em></div>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#basic" data-i18n="nav.basic">基础能力</a>
+        <a href="#features" data-i18n="nav.features">特色功能</a>
+        <a href="#hotel" data-i18n="nav.hotel">酒店版</a>
+        <a href="#spec" data-i18n="nav.spec">规格清单</a>
+        <a href="#quicktvui">QuickTVUI</a>
+      </nav>
+      <div class="lang" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="zh-Hans" lang="zh-Hans" title="简体中文" aria-pressed="true">简</button>
+        <button type="button" data-lang="zh-Hant" lang="zh-Hant" title="繁體中文" aria-pressed="false">繁</button>
+        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -183,22 +209,22 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">xytp.tv · 免费 · 无广告</p>
-    <h1>免费<b>跨网投屏</b>神器</h1>
-    <p class="lead">
+    <p class="eyebrow" data-i18n="hero.eyebrow">xytp.tv · 免费 · 无广告</p>
+    <h1 data-i18n="hero.h1">免费<b>跨网投屏</b>神器</h1>
+    <p class="lead" data-i18n="hero.lead">
       把手机、电脑上的一切，投到房里的那块大屏上。支持多终端投屏与屏幕镜像、跨网传文件、
-      在大屏上浏览 PPT 与 PDF、投网页，也能直接播放百度网盘、阿里网盘、迅雷网盘的分享链接。
+      在大屏上浏览 PPT 与 PDF、投网页，也能直接播放百度网盘等主流网盘的分享链接。
     </p>
     <div class="meta">
       <span class="pill">Android</span>
       <span class="pill">iOS</span>
       <span class="pill">macOS</span>
       <span class="pill">Windows</span>
-      <span class="pill">鸿蒙</span>
+      <span class="pill" data-i18n="hero.pill.hm">鸿蒙</span>
     </div>
     <div class="cta">
-      <a class="btn btn-primary" href="https://xytp.tv">访问官网 xytp.tv</a>
-      <a class="btn btn-ghost" href="#quicktvui">了解底层引擎</a>
+      <a class="btn btn-primary" href="https://xytp.tv" data-i18n="hero.cta1">访问官网 xytp.tv</a>
+      <a class="btn btn-ghost" href="#quicktvui" data-i18n="hero.cta2">了解底层引擎</a>
     </div>
   </div>
 </section>
@@ -206,30 +232,30 @@
 <section id="basic">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">基础能力</p>
-      <h2>把主流投屏协议，做到无短板</h2>
-      <p>DLNA、苹果 AirPlay、华为 Cast+ 与私有屏幕镜像协议全部支持，发送端覆盖 Android、iOS、macOS、Windows 与鸿蒙。</p>
+      <p class="eyebrow" data-i18n="basic.eyebrow">基础能力</p>
+      <h2 data-i18n="basic.h2">把主流投屏协议，做到无短板</h2>
+      <p data-i18n="basic.p">DLNA、苹果 AirPlay、华为 Cast+ 与私有屏幕镜像协议全部支持，发送端覆盖 Android、iOS、macOS、Windows 与鸿蒙。</p>
     </div>
     <div class="grid g4">
       <div class="card">
         <span class="tag">DLNA</span>
         <h3>DLNA DMR</h3>
-        <p>影视、图片、音频三类渲染器齐备，可直接播放手机或电脑侧推送的资源。</p>
+        <p data-i18n="basic.c1p">影视、图片、音频三类渲染器齐备，可直接播放手机或电脑侧推送的资源。</p>
       </div>
       <div class="card">
         <span class="tag">AirPlay</span>
-        <h3>苹果生态打通</h3>
-        <p>AirPlay 视频、图片、音频与屏幕镜像，iPhone、iPad、Mac 一键上屏。</p>
+        <h3 data-i18n="basic.c2h">苹果生态打通</h3>
+        <p data-i18n="basic.c2p">AirPlay 视频、图片、音频与屏幕镜像，iPhone、iPad、Mac 一键上屏。</p>
       </div>
       <div class="card">
         <span class="tag">Cast+</span>
-        <h3>华为 Cast+</h3>
-        <p>兼容华为设备投屏链路，与私有镜像协议并行可用，用户不必挑手机。</p>
+        <h3 data-i18n="basic.c3h">华为 Cast+</h3>
+        <p data-i18n="basic.c3p">兼容华为设备投屏链路，与私有镜像协议并行可用，用户不必挑手机。</p>
       </div>
       <div class="card">
         <span class="tag">Mirror</span>
-        <h3>屏幕镜像</h3>
-        <p>Miracast 与低延迟镜像双路径；低延迟镜像需安装手机 / 电脑发送端应用。</p>
+        <h3 data-i18n="basic.c4h">屏幕镜像</h3>
+        <p data-i18n="basic.c4p">Miracast 与低延迟镜像双路径；低延迟镜像需安装手机 / 电脑发送端应用。</p>
       </div>
     </div>
   </div>
@@ -238,30 +264,30 @@
 <section id="features">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">特色功能</p>
-      <h2>不止同网投屏，还能跨网把东西送过去</h2>
-      <p>手机不接同一个 Wi-Fi 也能推送——这是小柚投屏与多数投屏工具的分水岭。</p>
+      <p class="eyebrow" data-i18n="feat.eyebrow">特色功能</p>
+      <h2 data-i18n="feat.h2">不止同网投屏，还能跨网把东西送过去</h2>
+      <p data-i18n="feat.p">手机不接同一个 Wi-Fi 也能推送——这是小柚投屏与多数投屏工具的分水岭。</p>
     </div>
     <div class="grid g4">
       <div class="card">
-        <span class="tag">跨网</span>
-        <h3>跨网推送</h3>
-        <p>用投屏码建立连接，手机无需连入同一 Wi-Fi 即可远程推送文件到大屏。</p>
+        <span class="tag" data-i18n="feat.c1tag">跨网</span>
+        <h3 data-i18n="feat.c1h">跨网推送</h3>
+        <p data-i18n="feat.c1p">用投屏码建立连接，手机无需连入同一 Wi-Fi 即可远程推送文件到大屏。</p>
       </div>
       <div class="card">
-        <span class="tag">云端</span>
-        <h3>内置小柚盘</h3>
-        <p>照片、视频上传保存至云端，可以脱离手机自动轮播。</p>
+        <span class="tag" data-i18n="feat.c2tag">云端</span>
+        <h3 data-i18n="feat.c2h">内置小柚盘</h3>
+        <p data-i18n="feat.c2p">照片、视频上传保存至云端，可以脱离手机自动轮播。</p>
       </div>
       <div class="card">
-        <span class="tag">网页</span>
-        <h3>网页投屏</h3>
-        <p>把任意网页链接投到电视或车机，手机变身遥控鼠标操作网页。</p>
+        <span class="tag" data-i18n="feat.c3tag">网页</span>
+        <h3 data-i18n="feat.c3h">网页投屏</h3>
+        <p data-i18n="feat.c3p">把任意网页链接投到电视或车机，手机变身遥控鼠标操作网页。</p>
       </div>
       <div class="card">
-        <span class="tag">小程序</span>
-        <h3>电视小程序</h3>
-        <p>内置电视小程序引擎，免安装打开网盘、健身等电视小程序。</p>
+        <span class="tag" data-i18n="feat.c4tag">小程序</span>
+        <h3 data-i18n="feat.c4h">电视小程序</h3>
+        <p data-i18n="feat.c4p">内置电视小程序引擎，免安装打开猫眼电影、腾讯新闻、汽车之家、客厅健身等电视小程序。</p>
       </div>
     </div>
   </div>
@@ -270,26 +296,26 @@
 <section id="hotel">
   <div class="wrap">
     <div class="hotel">
-      <p class="eyebrow">酒店版</p>
-      <h2>把"投屏串房"从运维问题变成拓扑事实</h2>
-      <p style="color:var(--muted);margin-top:12px;max-width:60ch">
+      <p class="eyebrow" data-i18n="hotel.eyebrow">酒店版</p>
+      <h2 data-i18n="hotel.h2">把「投屏串房」从运维问题变成拓扑事实</h2>
+      <p style="color:var(--muted);margin-top:12px;max-width:60ch" data-i18n="hotel.p">
         面向客房场景的独立版本：只接收经过码扫配对认证的手机投屏，客人退房不留痕，界面与功能可按业主需求裁剪。
       </p>
       <div class="hotel-grid">
         <div class="hotel-item">
           <span class="num">01</span>
-          <h3>只认配对过的手机</h3>
-          <p>仅接收码扫配对后的手机投屏，从链路上杜绝投屏串房。</p>
+          <h3 data-i18n="hotel.i1h">只认配对过的手机</h3>
+          <p data-i18n="hotel.i1p">仅接收码扫配对后的手机投屏，从链路上杜绝投屏串房。</p>
         </div>
         <div class="hotel-item">
           <span class="num">02</span>
-          <h3>关机即清</h3>
-          <p>每次关机自动清理缓存记录，确保上一位客人的隐私不留存。</p>
+          <h3 data-i18n="hotel.i2h">关机即清</h3>
+          <p data-i18n="hotel.i2p">每次关机自动清理缓存记录，确保上一位客人的隐私不留存。</p>
         </div>
         <div class="hotel-item">
           <span class="num">03</span>
-          <h3>可裁剪、可定制</h3>
-          <p>功能可裁剪，界面可按合作方设计图定制，含自定义背景。</p>
+          <h3 data-i18n="hotel.i3h">可裁剪、可定制</h3>
+          <p data-i18n="hotel.i3p">功能可裁剪，界面可按合作方设计图定制，含自定义背景。</p>
         </div>
       </div>
     </div>
@@ -299,44 +325,48 @@
 <section id="spec">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">规格清单</p>
-      <h2>23 项功能规格，逐条可查</h2>
-      <p>扩展功能项均可跨网使用。酒店版在此基础上叠加定向发现、隐私清理与界面定制。</p>
+      <p class="eyebrow" data-i18n="spec.eyebrow">规格清单</p>
+      <h2 data-i18n="spec.h2">23 项功能规格，逐条可查</h2>
+      <p data-i18n="spec.p">扩展功能项均可跨网使用。酒店版在此基础上叠加定向发现、隐私清理与界面定制。</p>
     </div>
     <div class="table-wrap">
       <table>
-        <caption>接收端要求：Android 4.4.2 及以上版本，内存 512 MB 及以上。与车机上原有车载功能（乐播 / CarPlay / HiCar）不冲突，用户自主选择。</caption>
+        <caption data-i18n="spec.caption">接收端要求：Android 4.4.2 及以上版本，内存 512 MB 及以上。与车机上原有车载功能（乐播 / CarPlay / HiCar）不冲突，用户自主选择。</caption>
         <thead>
           <tr>
-            <th>#</th><th>功能项</th><th>通用版</th><th>酒店版</th><th>说明</th>
+            <th>#</th>
+            <th data-i18n="spec.th2">功能项</th>
+            <th data-i18n="spec.th3">通用版</th>
+            <th data-i18n="spec.th4">酒店版</th>
+            <th data-i18n="spec.th5">说明</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="group"><td colspan="5">基础功能项</td></tr>
-          <tr><td class="idx">01</td><td>DLNA Video DMR</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">使用 DLNA 协议播放影视资源</td></tr>
-          <tr><td class="idx">02</td><td>DLNA Image DMR</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">使用 DLNA 协议播放图片资源</td></tr>
-          <tr><td class="idx">03</td><td>DLNA Audio DMR</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">使用 DLNA 协议播放音频资源</td></tr>
-          <tr><td class="idx">04</td><td>AirPlay Video</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">iOS 设备视频投屏播放</td></tr>
-          <tr><td class="idx">05</td><td>AirPlay Image</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">iOS 设备图片投屏播放</td></tr>
-          <tr><td class="idx">06</td><td>AirPlay Audio</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">iOS 设备音频投屏播放</td></tr>
-          <tr><td class="idx">07</td><td>AirPlay Screen</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">iOS 设备屏幕镜像</td></tr>
-          <tr><td class="idx">08</td><td>Miracast</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">安卓手机 / 电脑屏幕镜像，需系统权限</td></tr>
-          <tr><td class="idx">09</td><td>低延迟屏幕镜像</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">须安装手机 / 电脑发送端应用</td></tr>
-          <tr><td class="idx">10</td><td>DLNA 定向投屏</td><td class="ver no">—</td><td class="ver yes">支持</td><td class="note">扫码认证后才能发现被扫码的 DLNA 设备</td></tr>
-          <tr><td class="idx">11</td><td>AirPlay 定向投屏</td><td class="ver no">—</td><td class="ver yes">支持</td><td class="note">扫码认证后才能发现被扫码的设备</td></tr>
-          <tr><td class="idx">12</td><td>自定义背景</td><td class="ver no">—</td><td class="ver yes">支持</td><td class="note">合作方提供设计图</td></tr>
-          <tr><td class="idx">13</td><td>开机清理缓存</td><td class="ver no">—</td><td class="ver yes">支持</td><td class="note">开机自动清理上一位用户留存的信息</td></tr>
-          <tr class="group"><td colspan="5">扩展功能项（均可跨网使用）</td></tr>
-          <tr><td class="idx">14</td><td>媒体文件推送</td><td class="ver yes">支持</td><td class="ver yes">可选</td><td class="note">推送媒体文件到电视打开播放</td></tr>
-          <tr><td class="idx">15</td><td>Office 文件推送</td><td class="ver yes">支持</td><td class="ver yes">可选</td><td class="note">推送 Office、PDF 文件到电视打开</td></tr>
-          <tr><td class="idx">16</td><td>网址推送</td><td class="ver yes">支持</td><td class="ver yes">可选</td><td class="note">手机输入网址，电视打开网页</td></tr>
-          <tr><td class="idx">17</td><td>电视小程序推送</td><td class="ver yes">支持</td><td class="ver yes">可选</td><td class="note">手机推送小程序到电视打开</td></tr>
-          <tr><td class="idx">18</td><td>小柚盘</td><td class="ver yes">支持</td><td class="ver yes">可选</td><td class="note">远程推送文件到云空间保存</td></tr>
-          <tr><td class="idx">19</td><td>相册轮播</td><td class="ver yes">支持</td><td class="ver yes">可选</td><td class="note">支持带自定义 BGM 循环播放图片列表</td></tr>
-          <tr><td class="idx">20</td><td>投屏历史</td><td class="ver yes">支持</td><td class="ver yes">可选</td><td class="note">保存跨网投屏动作，下次免手机使用</td></tr>
-          <tr><td class="idx">21</td><td>AI 搜片投屏</td><td class="ver yes">支持</td><td class="ver yes">可选</td><td class="note">移动端 AI 搜片，电视端打开播放</td></tr>
-          <tr><td class="idx">22</td><td>内置网盘播放</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">拉起百度网盘、阿里网盘、UC网盘、夸克网盘、天翼网盘电视小程序播放</td></tr>
-          <tr><td class="idx">23</td><td>投屏反控</td><td class="ver yes">支持</td><td class="ver yes">支持</td><td class="note">支持抖音、快手、红果短剧、汽水音乐</td></tr>
+          <tr class="group"><td colspan="5" data-i18n="spec.g1">基础功能项</td></tr>
+          <tr><td class="idx">01</td><td>DLNA Video DMR</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d1">使用 DLNA 协议播放影视资源</td></tr>
+          <tr><td class="idx">02</td><td>DLNA Image DMR</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d2">使用 DLNA 协议播放图片资源</td></tr>
+          <tr><td class="idx">03</td><td>DLNA Audio DMR</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d3">使用 DLNA 协议播放音频资源</td></tr>
+          <tr><td class="idx">04</td><td>AirPlay Video</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d4">iOS 设备视频投屏播放</td></tr>
+          <tr><td class="idx">05</td><td>AirPlay Image</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d5">iOS 设备图片投屏播放</td></tr>
+          <tr><td class="idx">06</td><td>AirPlay Audio</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d6">iOS 设备音频投屏播放</td></tr>
+          <tr><td class="idx">07</td><td>AirPlay Screen</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d7">iOS 设备屏幕镜像</td></tr>
+          <tr><td class="idx">08</td><td>Miracast</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d8">安卓手机 / 电脑屏幕镜像，需系统权限</td></tr>
+          <tr><td class="idx">09</td><td data-i18n="spec.s9">低延迟屏幕镜像</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d9">须安装手机 / 电脑发送端应用</td></tr>
+          <tr><td class="idx">10</td><td data-i18n="spec.s10">DLNA 定向投屏</td><td class="ver no" data-ver="no">—</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d10">扫码认证后才能发现被扫码的 DLNA 设备</td></tr>
+          <tr><td class="idx">11</td><td data-i18n="spec.s11">AirPlay 定向投屏</td><td class="ver no" data-ver="no">—</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d11">扫码认证后才能发现被扫码的设备</td></tr>
+          <tr><td class="idx">12</td><td data-i18n="spec.s12">自定义背景</td><td class="ver no" data-ver="no">—</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d12">合作方提供设计图</td></tr>
+          <tr><td class="idx">13</td><td data-i18n="spec.s13">开机清理缓存</td><td class="ver no" data-ver="no">—</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d13">开机自动清理上一位用户留存的信息</td></tr>
+          <tr class="group"><td colspan="5" data-i18n="spec.g2">扩展功能项（均可跨网使用）</td></tr>
+          <tr><td class="idx">14</td><td data-i18n="spec.s14">媒体文件推送</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="opt">可选</td><td class="note" data-i18n="spec.d14">推送媒体文件到电视打开播放</td></tr>
+          <tr><td class="idx">15</td><td data-i18n="spec.s15">Office 文件推送</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="opt">可选</td><td class="note" data-i18n="spec.d15">推送 Office、PDF 文件到电视打开</td></tr>
+          <tr><td class="idx">16</td><td data-i18n="spec.s16">网址推送</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="opt">可选</td><td class="note" data-i18n="spec.d16">手机输入网址，电视打开网页</td></tr>
+          <tr><td class="idx">17</td><td data-i18n="spec.s17">电视小程序推送</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="opt">可选</td><td class="note" data-i18n="spec.d17">手机推送小程序到电视打开</td></tr>
+          <tr><td class="idx">18</td><td data-i18n="spec.s18">小柚盘</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="opt">可选</td><td class="note" data-i18n="spec.d18">远程推送文件到云空间保存</td></tr>
+          <tr><td class="idx">19</td><td data-i18n="spec.s19">相册轮播</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="opt">可选</td><td class="note" data-i18n="spec.d19">支持带自定义 BGM 循环播放图片列表</td></tr>
+          <tr><td class="idx">20</td><td data-i18n="spec.s20">投屏历史</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="opt">可选</td><td class="note" data-i18n="spec.d20">保存跨网投屏动作，下次免手机使用</td></tr>
+          <tr><td class="idx">21</td><td data-i18n="spec.s21">AI 搜片投屏</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="opt">可选</td><td class="note" data-i18n="spec.d21">移动端 AI 搜片，电视端打开播放</td></tr>
+          <tr><td class="idx">22</td><td data-i18n="spec.s22">内置网盘播放</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d22">拉起百度网盘、阿里网盘、UC网盘、夸克网盘、天翼网盘电视小程序播放</td></tr>
+          <tr><td class="idx">23</td><td data-i18n="spec.s23">投屏反控</td><td class="ver yes" data-ver="yes">支持</td><td class="ver yes" data-ver="yes">支持</td><td class="note" data-i18n="spec.d23">支持抖音、快手、红果短剧、汽水音乐</td></tr>
         </tbody>
       </table>
     </div>
@@ -346,55 +376,55 @@
 <section class="qtv" id="quicktvui">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">底层引擎 · 引用说明</p>
-      <h2>跑在 QuickTVUI 上的电视端</h2>
-      <p>电视小程序、网页投屏与各类电视端页面，都运行在同一个快应用运行时之上。</p>
+      <p class="eyebrow" data-i18n="qtv.eyebrow">底层引擎 · 引用说明</p>
+      <h2 data-i18n="qtv.h2">跑在 QuickTVUI 上的电视端</h2>
+      <p data-i18n="qtv.p">电视小程序、网页投屏与各类电视端页面，都运行在同一个快应用运行时之上。</p>
     </div>
 
     <blockquote class="attrib">
-      <span class="label">项目声明</span>
-      <p>QuickTVUI 是夸克网盘TV版、汽车之家、猫眼电影TV版等知名应用的底层快应用引擎，已服务海量智能电视用户。</p>
-      <p class="src">引用自本项目对上游开源工程的说明，遵循 Apache License 2.0。</p>
+      <span class="label" data-i18n="qtv.label">项目声明</span>
+      <p data-i18n="qtv.statement">QuickTVUI 是夸克网盘TV版、汽车之家、猫眼电影TV版等知名应用的底层快应用引擎，已服务海量智能电视用户。</p>
+      <p class="src" data-i18n="qtv.src">引用自本项目对上游开源工程的说明，遵循 Apache License 2.0。</p>
     </blockquote>
 
     <div class="stack">
       <div class="layer">
         <span class="lname">quicktvui</span>
-        <span class="ldesc">上层 Vue 集成开发库，用 Vue 语法编写电视端应用</span>
+        <span class="ldesc" data-i18n="qtv.l1d">上层 Vue 集成开发库，用 Vue 语法编写电视端应用</span>
       </div>
-      <div class="layer arrow">↓ 运行于</div>
+      <div class="layer arrow" data-i18n="qtv.a1">↓ 运行于</div>
       <div class="layer">
         <span class="lname">quicktvui-sdk</span>
-        <span class="ldesc">Android Runtime SDK，提供 TV 瀑布流 UI、动画、音视频、下载等能力</span>
+        <span class="ldesc" data-i18n="qtv.l2d">Android Runtime SDK，提供 TV 瀑布流 UI、动画、音视频、下载等能力</span>
       </div>
-      <div class="layer arrow">↓ 依赖</div>
+      <div class="layer arrow" data-i18n="qtv.a2">↓ 依赖</div>
       <div class="layer">
         <span class="lname">hippy-tv</span>
-        <span class="ldesc">Native 层运行库，基于 Hippy 针对电视设备优化扩展，含焦点系统与虚拟列表</span>
+        <span class="ldesc" data-i18n="qtv.l3d">Native 层运行库，基于 Hippy 针对电视设备优化扩展，含焦点系统与虚拟列表</span>
       </div>
     </div>
 
     <div class="grid g3" style="margin-top:26px">
       <div class="card">
-        <h3>为什么选它</h3>
-        <p>原生渲染 + JS 动态化：UI 走原生控件，接近原生性能；业务包可远程下发，电视端不必随应用商店发版节奏走。</p>
+        <h3 data-i18n="qtv.c1h">为什么选它</h3>
+        <p data-i18n="qtv.c1p">原生渲染 + JS 动态化：UI 走原生控件，接近原生性能；业务包可远程下发，电视端不必随应用商店发版节奏走。</p>
       </div>
       <div class="card">
-        <h3>我们怎么用</h3>
-        <p>接收端宿主在其上托管小程序与页面，投屏协议能力通过插件 SPI 注入，引擎本身不做业务改造。</p>
+        <h3 data-i18n="qtv.c2h">我们怎么用</h3>
+        <p data-i18n="qtv.c2p">接收端宿主在其上托管小程序与页面，投屏协议能力通过插件 SPI 注入，引擎本身不做业务改造。</p>
       </div>
       <div class="card">
-        <h3>合规与归属</h3>
-        <p>引用遵循 Apache-2.0，保留原 LICENSE 与 NOTICE 并标注修改。上游不随代码授予商标权，品牌使用另见 TRADEMARK。</p>
+        <h3 data-i18n="qtv.c3h">合规与归属</h3>
+        <p data-i18n="qtv.c3p">引用遵循 Apache-2.0，保留原 LICENSE 与 NOTICE 并标注修改。上游不随代码授予商标权，品牌使用另见 TRADEMARK。</p>
       </div>
     </div>
 
     <p style="margin-top:26px;font-size:.9rem;color:var(--muted)">
-      上游仓库：
+      <span data-i18n="qtv.repos">上游仓库：</span>
       <a href="https://github.com/quicktvui/quicktvui">quicktvui</a> ·
       <a href="https://github.com/quicktvui/quicktvui-sdk">quicktvui-sdk</a> ·
       <a href="https://github.com/quicktvui/hippy-tv">hippy-tv</a>
-      （均为 Apache License 2.0）
+      <span data-i18n="qtv.lic">（均为 Apache License 2.0）</span>
     </p>
   </div>
 </section>
@@ -405,22 +435,358 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <div class="brand" style="margin-bottom:8px"><span class="dot"></span>小柚投屏 <em>xycast</em></div>
-        <p>免费无广告的投屏工具 · <a href="https://xytp.tv">xytp.tv</a></p>
+        <div class="brand" style="margin-bottom:8px"><span class="dot"></span><span data-i18n="brand.name">小柚投屏</span> <em>xycast</em></div>
+        <p data-i18n="foot.tagline">免费无广告的投屏工具 · <a href="https://xytp.tv">xytp.tv</a></p>
       </div>
       <div style="text-align:right">
-        <p><a href="https://github.com/huan-tv/xycast">GitHub 仓库</a></p>
-        <p><a href="#quicktvui">QuickTVUI 说明</a></p>
+        <p><a href="https://github.com/huan-tv/xycast" data-i18n="foot.repo">GitHub 仓库</a></p>
+        <p><a href="#quicktvui" data-i18n="foot.qtvlink">QuickTVUI 说明</a></p>
       </div>
     </div>
     <p class="credit">
-      <strong>开源归属：</strong>本项目电视端运行于 <a href="https://github.com/quicktvui/quicktvui">QuickTVUI</a>。
-      QuickTVUI 是夸克网盘TV版、汽车之家、猫眼电影TV版等知名应用的底层快应用引擎，已服务海量智能电视用户。
-      相关代码遵循 Apache License 2.0，原始版权与 NOTICE 一并保留。
+      <strong data-i18n="foot.strong">开源归属：</strong><span data-i18n="foot.credit">本项目电视端运行于 <a href="https://github.com/quicktvui/quicktvui">QuickTVUI</a>。QuickTVUI 是夸克网盘TV版、汽车之家、猫眼电影TV版等知名应用的底层快应用引擎，已服务海量智能电视用户。相关代码遵循 Apache License 2.0，原始版权与 NOTICE 一并保留。</span>
     </p>
     <p class="credit" style="margin-top:10px">© 2026 huan-tv</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var I18N_ATTR = 'data-i18n';
+  var STORE_KEY = 'xycast.lang';
+  var LANGS = ['zh-Hans', 'zh-Hant', 'en'];
+
+  /* 简体中文以页面原始内容为基准，无需重复维护一份 */
+  var BASE = {};
+  var nodes = document.querySelectorAll('[' + I18N_ATTR + ']');
+  Array.prototype.forEach.call(nodes, function (el) {
+    BASE[el.getAttribute(I18N_ATTR)] = el.innerHTML;
+  });
+
+  var VER = {
+    'zh-Hans': { yes: '支持', opt: '可选', no: '—' },
+    'zh-Hant': { yes: '支援', opt: '可選', no: '—' },
+    'en': { yes: 'Yes', opt: 'Optional', no: '—' }
+  };
+
+  var META = {
+    'zh-Hans': {
+      title: '小柚投屏 xycast · 免费跨网投屏神器',
+      desc: '小柚投屏（xytp.tv）：免费无广告的投屏工具，支持 DLNA、AirPlay、华为 Cast+ 与屏幕镜像，覆盖 Android、iOS、macOS、Windows 与鸿蒙，支持跨网推送、网页投屏与电视小程序。'
+    },
+    'zh-Hant': {
+      title: '小柚投屏 xycast · 免費跨網投屏神器',
+      desc: '小柚投屏（xytp.tv）：免費無廣告的投屏工具，支援 DLNA、AirPlay、華為 Cast+ 與螢幕鏡像，覆蓋 Android、iOS、macOS、Windows 與鴻蒙，支援跨網推送、網頁投屏與電視小程式。'
+    },
+    'en': {
+      title: 'xycast · Free cross-network casting',
+      desc: 'xycast (xytp.tv) is a free, ad-free casting tool with DLNA, AirPlay, Huawei Cast+ and screen mirroring across Android, iOS, macOS, Windows and HarmonyOS, plus cross-network push, web casting and TV mini programs.'
+    }
+  };
+
+  var DICT = {
+    'zh-Hant': {
+      'brand.name': '小柚投屏',
+      'nav.basic': '基礎能力',
+      'nav.features': '特色功能',
+      'nav.hotel': '酒店版',
+      'nav.spec': '規格清單',
+
+      'hero.eyebrow': 'xytp.tv · 免費 · 無廣告',
+      'hero.h1': '免費<b>跨網投屏</b>神器',
+      'hero.lead': '把手機、電腦上的一切，投到房裡的那塊大螢幕上。支援多終端投屏與螢幕鏡像、跨網傳檔案、在大螢幕上瀏覽 PPT 與 PDF、投網頁，也能直接播放百度網盤等主流網盤的分享連結。',
+      'hero.pill.hm': '鴻蒙',
+      'hero.cta1': '訪問官網 xytp.tv',
+      'hero.cta2': '了解底層引擎',
+
+      'basic.eyebrow': '基礎能力',
+      'basic.h2': '把主流投屏協議，做到無短板',
+      'basic.p': 'DLNA、蘋果 AirPlay、華為 Cast+ 與私有螢幕鏡像協議全部支援，發送端覆蓋 Android、iOS、macOS、Windows 與鴻蒙。',
+      'basic.c1p': '影視、圖片、音訊三類渲染器齊備，可直接播放手機或電腦側推送的資源。',
+      'basic.c2h': '蘋果生態打通',
+      'basic.c2p': 'AirPlay 影片、圖片、音訊與螢幕鏡像，iPhone、iPad、Mac 一鍵上螢幕。',
+      'basic.c3h': '華為 Cast+',
+      'basic.c3p': '相容華為裝置投屏鏈路，與私有鏡像協議並行可用，使用者不必挑手機。',
+      'basic.c4h': '螢幕鏡像',
+      'basic.c4p': 'Miracast 與低延遲鏡像雙路徑；低延遲鏡像需安裝手機 / 電腦發送端應用程式。',
+
+      'feat.eyebrow': '特色功能',
+      'feat.h2': '不止同網投屏，還能跨網把東西送過去',
+      'feat.p': '手機不接同一個 Wi-Fi 也能推送——這是小柚投屏與多數投屏工具的分水嶺。',
+      'feat.c1tag': '跨網',
+      'feat.c1h': '跨網推送',
+      'feat.c1p': '用投屏碼建立連線，手機無需連入同一 Wi-Fi 即可遠端推送檔案到大螢幕。',
+      'feat.c2tag': '雲端',
+      'feat.c2h': '內建小柚盤',
+      'feat.c2p': '照片、影片上傳保存至雲端，可以脫離手機自動輪播。',
+      'feat.c3tag': '網頁',
+      'feat.c3h': '網頁投屏',
+      'feat.c3p': '把任意網頁連結投到電視或車機，手機變身遙控滑鼠操作網頁。',
+      'feat.c4tag': '小程式',
+      'feat.c4h': '電視小程式',
+      'feat.c4p': '內建電視小程式引擎，免安裝打開貓眼電影、騰訊新聞、汽車之家、客廳健身等電視小程式。',
+
+      'hotel.eyebrow': '酒店版',
+      'hotel.h2': '把「投屏串房」從維運問題變成拓撲事實',
+      'hotel.p': '面向客房場景的獨立版本：只接收經過碼掃配對認證的手機投屏，客人退房不留痕，介面與功能可按業主需求裁剪。',
+      'hotel.i1h': '只認配對過的手機',
+      'hotel.i1p': '僅接收碼掃配對後的手機投屏，從鏈路上杜絕投屏串房。',
+      'hotel.i2h': '關機即清',
+      'hotel.i2p': '每次關機自動清理快取記錄，確保上一位客人的隱私不留存。',
+      'hotel.i3h': '可裁剪、可定製',
+      'hotel.i3p': '功能可裁剪，介面可按合作方設計圖定製，含自訂背景。',
+
+      'spec.eyebrow': '規格清單',
+      'spec.h2': '23 項功能規格，逐條可查',
+      'spec.p': '擴展功能項均可跨網使用。酒店版在此基礎上疊加定向發現、隱私清理與介面定製。',
+      'spec.caption': '接收端要求：Android 4.4.2 及以上版本，記憶體 512 MB 及以上。與車機上原有車載功能（樂播 / CarPlay / HiCar）不衝突，使用者自主選擇。',
+      'spec.th2': '功能項',
+      'spec.th3': '通用版',
+      'spec.th4': '酒店版',
+      'spec.th5': '說明',
+      'spec.g1': '基礎功能項',
+      'spec.g2': '擴展功能項（均可跨網使用）',
+      'spec.s9': '低延遲螢幕鏡像',
+      'spec.s10': 'DLNA 定向投屏',
+      'spec.s11': 'AirPlay 定向投屏',
+      'spec.s12': '自訂背景',
+      'spec.s13': '開機清理快取',
+      'spec.s14': '媒體檔案推送',
+      'spec.s15': 'Office 檔案推送',
+      'spec.s16': '網址推送',
+      'spec.s17': '電視小程式推送',
+      'spec.s18': '小柚盤',
+      'spec.s19': '相簿輪播',
+      'spec.s20': '投屏歷史',
+      'spec.s21': 'AI 搜片投屏',
+      'spec.s22': '內建網盤播放',
+      'spec.s23': '投屏反控',
+      'spec.d1': '使用 DLNA 協議播放影視資源',
+      'spec.d2': '使用 DLNA 協議播放圖片資源',
+      'spec.d3': '使用 DLNA 協議播放音訊資源',
+      'spec.d4': 'iOS 裝置影片投屏播放',
+      'spec.d5': 'iOS 裝置圖片投屏播放',
+      'spec.d6': 'iOS 裝置音訊投屏播放',
+      'spec.d7': 'iOS 裝置螢幕鏡像',
+      'spec.d8': 'Android 手機 / 電腦螢幕鏡像，需系統權限',
+      'spec.d9': '須安裝手機 / 電腦發送端應用程式',
+      'spec.d10': '掃碼認證後才能發現被掃碼的 DLNA 裝置',
+      'spec.d11': '掃碼認證後才能發現被掃碼的裝置',
+      'spec.d12': '合作方提供設計圖',
+      'spec.d13': '開機自動清理上一位使用者留存的資訊',
+      'spec.d14': '推送媒體檔案到電視打開播放',
+      'spec.d15': '推送 Office、PDF 檔案到電視打開',
+      'spec.d16': '手機輸入網址，電視打開網頁',
+      'spec.d17': '手機推送小程式到電視打開',
+      'spec.d18': '遠端推送檔案到雲端空間保存',
+      'spec.d19': '支援帶自訂 BGM 循環播放圖片列表',
+      'spec.d20': '保存跨網投屏動作，下次免手機使用',
+      'spec.d21': '行動端 AI 搜片，電視端打開播放',
+      'spec.d22': '拉起百度網盤、阿里網盤、UC網盤、夸克網盤、天翼網盤電視小程式播放',
+      'spec.d23': '支援抖音、快手、紅果短劇、汽水音樂',
+
+      'qtv.eyebrow': '底層引擎 · 引用說明',
+      'qtv.h2': '跑在 QuickTVUI 上的電視端',
+      'qtv.p': '電視小程式、網頁投屏與各類電視端頁面，都運行在同一個快應用執行時之上。',
+      'qtv.label': '專案聲明',
+      'qtv.statement': 'QuickTVUI 是夸克網盤TV版、汽車之家、貓眼電影TV版等知名應用的底層快應用引擎，已服務海量智慧電視使用者。',
+      'qtv.src': '引用自本專案對上游開源工程的說明，遵循 Apache License 2.0。',
+      'qtv.l1d': '上層 Vue 整合開發庫，用 Vue 語法編寫電視端應用',
+      'qtv.a1': '↓ 運行於',
+      'qtv.l2d': 'Android Runtime SDK，提供 TV 瀑布流 UI、動畫、影音、下載等能力',
+      'qtv.a2': '↓ 依賴',
+      'qtv.l3d': 'Native 層執行庫，基於 Hippy 針對電視裝置最佳化擴充，含焦點系統與虛擬列表',
+      'qtv.c1h': '為什麼選它',
+      'qtv.c1p': '原生渲染 + JS 動態化：UI 走原生控制項，接近原生效能；業務套件可遠端下發，電視端不必隨應用程式商店發版節奏走。',
+      'qtv.c2h': '我們怎麼用',
+      'qtv.c2p': '接收端宿主在其上託管小程式與頁面，投屏協議能力透過外掛 SPI 注入，引擎本身不做業務改造。',
+      'qtv.c3h': '合規與歸屬',
+      'qtv.c3p': '引用遵循 Apache-2.0，保留原 LICENSE 與 NOTICE 並標註修改。上游不隨程式碼授予商標權，品牌使用另見 TRADEMARK。',
+      'qtv.repos': '上游倉庫：',
+      'qtv.lic': '（均為 Apache License 2.0）',
+
+      'foot.tagline': '免費無廣告的投屏工具 · <a href="https://xytp.tv">xytp.tv</a>',
+      'foot.repo': 'GitHub 倉庫',
+      'foot.qtvlink': 'QuickTVUI 說明',
+      'foot.strong': '開源歸屬：',
+      'foot.credit': '本專案電視端運行於 <a href="https://github.com/quicktvui/quicktvui">QuickTVUI</a>。QuickTVUI 是夸克網盤TV版、汽車之家、貓眼電影TV版等知名應用的底層快應用引擎，已服務海量智慧電視使用者。相關程式碼遵循 Apache License 2.0，原始著作權與 NOTICE 一併保留。'
+    },
+
+    'en': {
+      'brand.name': 'Xiaoyou Cast',
+      'nav.basic': 'Capabilities',
+      'nav.features': 'Features',
+      'nav.hotel': 'Hotel Edition',
+      'nav.spec': 'Specifications',
+
+      'hero.eyebrow': 'xytp.tv · Free · No ads',
+      'hero.h1': 'The free <b>cross-network</b> casting tool',
+      'hero.lead': 'Cast anything from your phone or laptop onto the big screen in the room. Multi-device casting and screen mirroring, cross-network file transfer, PPT and PDF viewing on TV, web page casting — and share links from Baidu Netdisk and other mainstream cloud drives play directly.',
+      'hero.pill.hm': 'HarmonyOS',
+      'hero.cta1': 'Visit xytp.tv',
+      'hero.cta2': 'About the engine',
+
+      'basic.eyebrow': 'Capabilities',
+      'basic.h2': 'Every mainstream casting protocol, fully covered',
+      'basic.p': 'DLNA, Apple AirPlay, Huawei Cast+ and our own low-latency mirroring protocol — with senders on Android, iOS, macOS, Windows and HarmonyOS.',
+      'basic.c1p': 'All three renderers — video, image and audio — so anything pushed from a phone or laptop plays directly.',
+      'basic.c2h': 'Built into the Apple ecosystem',
+      'basic.c2p': 'AirPlay video, image, audio and screen mirroring; iPhone, iPad and Mac go on screen in one tap.',
+      'basic.c3h': 'Huawei Cast+',
+      'basic.c3p': 'Works with Huawei casting alongside our own mirroring protocol, so users never have to pick a phone to match.',
+      'basic.c4h': 'Screen mirroring',
+      'basic.c4p': 'Two paths: Miracast and low-latency mirroring. The latter needs our sender app on the phone or laptop.',
+
+      'feat.eyebrow': 'Features',
+      'feat.h2': 'Not just same-network casting — it crosses networks',
+      'feat.p': 'The phone does not need to join the same Wi-Fi. That is the line between xycast and most casting tools.',
+      'feat.c1tag': 'Cross-net',
+      'feat.c1h': 'Cross-network push',
+      'feat.c1p': 'A casting code sets up the link, so a phone on any network can push files to the screen.',
+      'feat.c2tag': 'Cloud',
+      'feat.c2h': 'Built-in Xiaoyou Drive',
+      'feat.c2p': 'Photos and videos upload to the cloud and can loop on the TV with the phone out of the picture.',
+      'feat.c3tag': 'Web',
+      'feat.c3h': 'Web page casting',
+      'feat.c3p': 'Send any URL to a TV or head unit; the phone turns into a remote trackpad for the page.',
+      'feat.c4tag': 'Mini app',
+      'feat.c4h': 'TV mini programs',
+      'feat.c4p': 'A built-in TV mini-program engine opens Maoyan Movie, Tencent News, Autohome, Living-room Fitness and more — no install needed.',
+
+      'hotel.eyebrow': 'Hotel Edition',
+      'hotel.h2': 'Turning "casting to the wrong room" from an ops problem into a topology fact',
+      'hotel.p': 'A separate build for guest rooms: only phones authenticated by QR pairing may cast, nothing survives checkout, and both the UI and the feature set can be trimmed to the owner\'s needs.',
+      'hotel.i1h': 'Only paired phones are recognised',
+      'hotel.i1p': 'Casts are accepted solely from QR-paired phones, ruling out cross-room casting at the link layer.',
+      'hotel.i2h': 'Cleared on power-off',
+      'hotel.i2p': 'Cache and history are wiped on every shutdown, so nothing about the previous guest remains.',
+      'hotel.i3h': 'Trimmable and customisable',
+      'hotel.i3p': 'Features can be trimmed and the UI rebuilt to a partner design, custom background included.',
+
+      'spec.eyebrow': 'Specifications',
+      'spec.h2': '23 features, each one verifiable',
+      'spec.p': 'Every extension works across networks. The hotel build layers directed discovery, privacy cleanup and UI customisation on top.',
+      'spec.caption': 'Receiver requirements: Android 4.4.2 or later, 512 MB RAM or more. Coexists with whatever the head unit already runs (LeBo, CarPlay, HiCar) — the user chooses.',
+      'spec.th2': 'Feature',
+      'spec.th3': 'Standard',
+      'spec.th4': 'Hotel',
+      'spec.th5': 'Notes',
+      'spec.g1': 'Base features',
+      'spec.g2': 'Extensions (all work across networks)',
+      'spec.s9': 'Low-latency screen mirroring',
+      'spec.s10': 'DLNA directed casting',
+      'spec.s11': 'AirPlay directed casting',
+      'spec.s12': 'Custom background',
+      'spec.s13': 'Cache cleanup on boot',
+      'spec.s14': 'Media file push',
+      'spec.s15': 'Office file push',
+      'spec.s16': 'URL push',
+      'spec.s17': 'Mini program push',
+      'spec.s18': 'Xiaoyou Drive',
+      'spec.s19': 'Photo slideshow',
+      'spec.s20': 'Cast history',
+      'spec.s21': 'AI title search',
+      'spec.s22': 'Built-in netdisk playback',
+      'spec.s23': 'Cast remote control',
+      'spec.d1': 'Play video resources over DLNA',
+      'spec.d2': 'Play image resources over DLNA',
+      'spec.d3': 'Play audio resources over DLNA',
+      'spec.d4': 'Video casting from iOS devices',
+      'spec.d5': 'Image casting from iOS devices',
+      'spec.d6': 'Audio casting from iOS devices',
+      'spec.d7': 'Screen mirroring from iOS devices',
+      'spec.d8': 'Android / PC screen mirroring, needs system permission',
+      'spec.d9': 'Requires our sender app on the phone or laptop',
+      'spec.d10': 'DLNA devices become discoverable only after QR pairing',
+      'spec.d11': 'Devices become discoverable only after QR pairing',
+      'spec.d12': 'Design supplied by the partner',
+      'spec.d13': 'Wipes the previous user\'s data on boot',
+      'spec.d14': 'Push media files and play them on the TV',
+      'spec.d15': 'Push Office and PDF files and open them on the TV',
+      'spec.d16': 'Type a URL on the phone, open the page on the TV',
+      'spec.d17': 'Push a mini program and open it on the TV',
+      'spec.d18': 'Push files to cloud storage remotely',
+      'spec.d19': 'Photo slideshow with custom BGM',
+      'spec.d20': 'Keeps cross-network history for phone-free replay',
+      'spec.d21': 'AI title search on mobile, playback on the TV',
+      'spec.d22': 'Launches Baidu, Aliyun, UC, Quark and Tianyi netdisk mini programs',
+      'spec.d23': 'Douyin, Kuaishou, Hongguo Drama, Qishui Music',
+
+      'qtv.eyebrow': 'Underlying engine · Attribution',
+      'qtv.h2': 'A TV client running on QuickTVUI',
+      'qtv.p': 'TV mini programs, web casting and every TV-side page all run on the same quick-app runtime.',
+      'qtv.label': 'Project statement',
+      'qtv.statement': 'QuickTVUI is the underlying quick-app engine for well-known apps such as Quark Netdisk TV, Autohome and Maoyan Movie TV, and already serves a large base of smart TV users.',
+      'qtv.src': 'Quoted from this project\'s description of the upstream open-source work, under Apache License 2.0.',
+      'qtv.l1d': 'Vue integration layer — write TV apps in Vue syntax',
+      'qtv.a1': '↓ runs on',
+      'qtv.l2d': 'Android runtime SDK — TV waterfall UI, animation, audio/video, downloads',
+      'qtv.a2': '↓ depends on',
+      'qtv.l3d': 'Native runtime built on Hippy and tuned for TV devices, with focus system and virtual lists',
+      'qtv.c1h': 'Why this engine',
+      'qtv.c1p': 'Native rendering plus JS dynamism: the UI uses native widgets for near-native performance, while business bundles ship remotely — no waiting on app-store release cycles.',
+      'qtv.c2h': 'How we use it',
+      'qtv.c2p': 'The receiver host manages mini programs and pages on top of it; casting protocols are injected through the plugin SPI. The engine itself is not forked for business logic.',
+      'qtv.c3h': 'Licence and attribution',
+      'qtv.c3p': 'Used under Apache-2.0 with LICENSE and NOTICE retained and modifications marked. The licence grants no trademark rights; see TRADEMARK for brand usage.',
+      'qtv.repos': 'Upstream repositories:',
+      'qtv.lic': '(all Apache License 2.0)',
+
+      'foot.tagline': 'Free, ad-free casting · <a href="https://xytp.tv">xytp.tv</a>',
+      'foot.repo': 'GitHub repository',
+      'foot.qtvlink': 'About QuickTVUI',
+      'foot.strong': 'Attribution: ',
+      'foot.credit': 'The TV client of this project runs on <a href="https://github.com/quicktvui/quicktvui">QuickTVUI</a>. QuickTVUI is the underlying quick-app engine for well-known apps such as Quark Netdisk TV, Autohome and Maoyan Movie TV, and already serves a large base of smart TV users. The relevant code is under Apache License 2.0, with original copyright and NOTICE retained.'
+    }
+  };
+
+  function stored() {
+    try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
+  }
+  function remember(lang) {
+    try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
+  }
+  function initial() {
+    var fromUrl = null;
+    try { fromUrl = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (LANGS.indexOf(fromUrl) > -1) return fromUrl;
+    var saved = stored();
+    if (LANGS.indexOf(saved) > -1) return saved;
+    var nav = (navigator.language || navigator.userLanguage || 'zh-Hans');
+    if (/^zh-(TW|HK|MO|Hant)/i.test(nav)) return 'zh-Hant';
+    if (/^en/i.test(nav)) return 'en';
+    return 'zh-Hans';
+  }
+
+  var buttons = document.querySelectorAll('.lang button');
+  var metaDesc = document.querySelector('meta[name="description"]');
+
+  function apply(lang) {
+    var table = DICT[lang] || {};
+    Array.prototype.forEach.call(nodes, function (el) {
+      var key = el.getAttribute(I18N_ATTR);
+      var next = table[key];
+      el.innerHTML = (next === undefined) ? BASE[key] : next;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ver]'), function (el) {
+      el.textContent = VER[lang][el.getAttribute('data-ver')] || el.textContent;
+    });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    if (metaDesc) metaDesc.setAttribute('content', META[lang].desc);
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    remember(lang);
+  }
+
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+  });
+
+  apply(initial());
+})();
+</script>
 
 </body>
 </html>
