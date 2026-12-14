@@ -1,0 +1,24 @@
+xycast
+Copyright 2026 huan-tv
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full text.
+
+----------------------------------------------------------------------
+Third-party notices
+----------------------------------------------------------------------
+
+This product may include software developed at quicktvui
+(https://github.com/quicktvui), licensed under the Apache License 2.0:
+
+  - quicktvui        https://github.com/quicktvui/quicktvui
+  - quicktvui-sdk    https://github.com/quicktvui/quicktvui-sdk
+  - hippy-tv         https://github.com/quicktvui/hippy-tv
+                     (based on Tencent Hippy v2.8.2, Apache License 2.0)
+
+Modifications, if any, are documented in the commit history and in
+docs/upstream.md. Original copyright notices are retained.
+
+NOTE: the upstream projects above do not grant trademark rights.
+The names "小柚投屏", "xycast" and "xytp" are trademarks of huan-tv;
+see TRADEMARK.md.

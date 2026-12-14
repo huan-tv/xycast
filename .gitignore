@@ -1,0 +1,38 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+captures/
+*.apk
+*.aab
+*.aar
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+
+# Node / Bundle
+node_modules/
+dist/
+*.bundle
+*.js.map
+
+# 敏感文件（提交即视为事故）
+secrets.properties
+*.pem
+*.key
+.env
+.env.*
+
+# Logs
+*.log
