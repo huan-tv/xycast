@@ -8,7 +8,7 @@
 
 本仓是它的**电视端接收宿主开源工程**——开源宿主与插件契约，闭源投屏协议栈与云端服务。
 
-产品首页见 [index.html](index.html) · 开源边界见 [docs/scope.md](docs/scope.md)
+开源边界见 [docs/scope.md](docs/scope.md)
 
 ---
 
