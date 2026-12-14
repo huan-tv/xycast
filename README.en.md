@@ -10,6 +10,10 @@ Xiaoyou Cast ([xytp.tv](https://xytp.tv)) is a free, ad-free casting tool. It ca
 
 This repository is the **open-source receiver host for its TV client** — the host and the plugin contract are open; the casting protocol stack and cloud services stay closed.
 
+> **This repository is the receiver host skeleton and SPI contract only — it contains no casting protocol implementation.**
+> The build output verifies plugin and engine wiring and is not a usable casting app:
+> `host-release-unsigned.apk` is ~16 KB (unsigned, not installable) and `host-debug.apk` is ~20 KB (installable; its screen is one diagnostics page).
+
 Scope rules: [docs/scope.md](docs/scope.md)
 
 ---
