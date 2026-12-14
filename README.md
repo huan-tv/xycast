@@ -1,50 +1,99 @@
-# xycast · 小柚投屏
+# 小柚投屏 · xycast
 
-> **当前状态：占位仓（placeholder）**。本仓仅包含项目定位、开源边界与许可证，尚未提交任何代码。
+### 免费跨网投屏神器
 
-小柚投屏（xytp.tv）的开放接收端工程，隶属 `huan-tv` 组织。
+`Apache-2.0` · `占位仓 · v0.1.0 未发布` · `Android TV / 车机` · `隶属于 huan-tv`
 
-目标是让 TV 厂、车机厂与酒店集成商**不必签署 NDA 即可对接**：把接收端宿主、插件契约、扫码配对规范做成公开工程；投屏协议实现与云端服务保持闭源。
+小柚投屏（[xytp.tv](https://xytp.tv)）是一款免费无广告的投屏工具：支持多终端投屏与屏幕镜像、跨网传文件、在大屏上浏览 PPT 与 PDF、投网页，也能直接播放百度网盘、夸克网盘的分享链接。
 
-## 范围
+本仓是它的**电视端接收宿主开源工程**——开源宿主与插件契约，闭源投屏协议栈与云端服务。
 
-| 在本仓（开源） | 不在本仓（闭源） |
-| --- | --- |
-| Receiver Host：TV 端壳、生命周期、插件托管 | DLNA DMR / AirPlay / Cast+ / Miracast / 极速镜像的协议实现 |
-| 插件 SPI 接口包（接口定义与注解，无实现） | 扫码配对的码生成算法与鉴权服务端 |
-| Bundle 加载器与示例小程序 | 小柚盘、跨网中继、AI 搜片、酒店管理后台 |
-| 集成文档与配对协议规范 | 任何密钥、证书、AppKey |
-
-判定规则见 [docs/scope.md](docs/scope.md)。
-
-## 规划中的结构
-
-```
-xycast/
-├── host/          # Receiver Host（TV 端壳与生命周期）
-├── spi/           # 插件接口定义与注解（无实现）
-├── samples/       # 示例 bundle
-├── docs/          # 集成文档、配对协议规范
-├── LICENSE
-└── NOTICE
-```
-
-## 状态
-
-- [ ] 建仓
-- [ ] Receiver Host 骨架
-- [ ] 插件 SPI 接口包
-- [ ] 示例 bundle
-- [ ] v0.1.0
-
-## 上游与合规
-
-接收端运行时拟基于 [quicktvui](https://github.com/quicktvui/quicktvui) 三层（`quicktvui` / `quicktvui-sdk` / `hippy-tv`），三者均为 Apache-2.0。本仓若引用其代码或产物，将保留原 `LICENSE` 与 `NOTICE`，并在 `NOTICE` 中标注修改内容。
-
-## 许可证
-
-[Apache License 2.0](LICENSE)。商标与品牌使用另见 [TRADEMARK.md](TRADEMARK.md) —— Apache-2.0 不授予商标权。
+产品首页见 [index.html](index.html) · 开源边界见 [docs/scope.md](docs/scope.md)
 
 ---
 
-小柚投屏官网：<https://xytp.tv>
+## 能做什么
+
+| 能力 | 说明 |
+| --- | --- |
+| 主流协议接收 | DLNA（影视 / 图片 / 音频）、苹果 AirPlay（视频 / 图片 / 音频 / 屏幕镜像）、华为 Cast+、Miracast 与极速屏幕镜像 |
+| 多端发送 | Android、iOS、macOS、Windows、鸿蒙 |
+| 跨网推送 | 用投屏码建立连接，手机不必连入同一 Wi-Fi 即可把文件推到大屏 |
+| 大屏办公 | 推送 Office 与 PDF 文件，在电视上直接打开 |
+| 网页投屏 | 网页链接投到电视 / 车机，手机变成遥控鼠标 |
+| 电视小程序 | 内置电视小程序引擎，免安装打开网盘、健身等小程序 |
+| 网盘播放 | 拉起百度网盘、阿里网盘电视小程序播放 |
+| 投屏反控 | 支持抖音、快手、红果短剧、汽水音乐 |
+
+扩展能力均可跨网使用。接收端要求 Android 4.4.2 及以上、内存 1 GB 及以上；与车机上原有车载功能（乐播 / CarPlay / HiCar）不冲突，由用户自主选择。
+
+## 酒店版
+
+面向客房场景，把「投屏串房」从运维问题变成拓扑事实：
+
+1. **只接收配对过的手机** —— 仅接收码扫配对后的投屏，从链路上杜绝串房。
+2. **关机即清** —— 每次关机自动清理缓存记录，上一位客人的隐私不留存。
+3. **可裁剪、可定制** —— 功能按业主需求裁剪，界面支持按设计图定制。
+
+## 底层引擎：QuickTVUI
+
+> QuickTVUI 是小柚投屏（xytp.tv）、夸克网盘TV版（pan.quark.cn/）等知名应用的底层快应用引擎，已服务海量智能电视用户。
+
+电视小程序、网页投屏与各类电视端页面，都运行在同一个快应用运行时之上：
+
+```
+quicktvui        上层 Vue 集成开发库
+    ↓ 运行于
+quicktvui-sdk    Android Runtime SDK（TV 瀑布流 UI、动画、音视频、下载）
+    ↓ 依赖
+hippy-tv         Native 层运行库，基于 Hippy 2.8.2 针对电视设备优化
+```
+
+- 上游仓库：[quicktvui](https://github.com/quicktvui/quicktvui) · [quicktvui-sdk](https://github.com/quicktvui/quicktvui-sdk) · [hippy-tv](https://github.com/quicktvui/hippy-tv)
+- 均采用 **Apache License 2.0**。本项目引用遵循其许可：保留原始版权、`LICENSE` 与 `NOTICE`，修改处一并标注。
+- Apache-2.0 **不授予商标权**，上游名称与标识的使用另见 [TRADEMARK.md](TRADEMARK.md)。
+
+## 本仓放什么，不放什么
+
+| 在本仓（Apache-2.0） | 不在本仓（闭源） |
+| --- | --- |
+| Receiver Host：电视端壳、生命周期、插件托管 | DLNA / AirPlay / Cast+ / Miracast / 镜像的协议实现 |
+| 插件 SPI 接口与注解定义 | 扫码配对的码生成算法与鉴权服务端 |
+| Bundle 加载器与示例小程序 | 小柚盘、跨网中继、AI 搜片、酒店管理后台 |
+| 集成文档与扫码配对协议规范 | 任何密钥、证书与应用凭据 |
+
+判定规则与法规敏感项清单见 [docs/scope.md](docs/scope.md)。其中 AirPlay 接收端私有协议实现、Cast+ 与 Miracast 私有适配层属法规敏感，**永不开源**。
+
+## 仓库结构
+
+```
+xycast/
+├── index.html       产品首页
+├── docs/scope.md    开源边界判定规则
+├── LICENSE          Apache License 2.0
+├── NOTICE           上游与第三方声明
+├── TRADEMARK.md     商标与品牌使用
+└── CONTRIBUTING.md  贡献指南
+```
+
+> 当前为占位仓：`host/`、`spi/`、`samples/` 随 v0.1.0 一并建立，尚无可用代码。
+
+## 路线图
+
+- [x] 建仓与开源边界声明
+- [ ] 归属审计：现有模块标为开源候选 / 闭源 / 永不开源
+- [ ] Receiver Host 骨架，可编译运行（v0.1.0）
+- [ ] SPI 契约冻结，给出语义化版本承诺（v0.1.0）
+- [ ] 示例 bundle 跑通加载链路（v0.1.0）
+- [ ] 扫码配对协议规范公开（v0.2.0）
+- [ ] 由私有转公开（v0.1.0 之后）
+
+## 许可证与贡献
+
+- 代码：[Apache License 2.0](LICENSE)。可用于商业闭源集成，需保留 `LICENSE` 与 `NOTICE` 并标注修改。
+- 商标：「小柚投屏」「xycast」「xytp」归 `huan-tv` 所有，许可不随代码授予，详见 [TRADEMARK.md](TRADEMARK.md)。
+- 贡献：需签署 CLA；**CLA 发布前不合并外部 PR**。协议实现类 PR 与 GPL / AGPL 依赖一律不接受，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+---
+
+产品官网：<https://xytp.tv> · 联系：`huan-tv` 组织
