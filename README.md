@@ -2,6 +2,8 @@
 
 ### 免费跨网投屏神器
 
+**简体中文** · [English](README.en.md)
+
 `Apache-2.0` · `占位仓 · v0.1.0 未发布` · `Android TV / 车机` · `隶属于 huan-tv`
 
 小柚投屏（[xytp.tv](https://xytp.tv)）是一款免费无广告的投屏工具：支持多终端投屏与屏幕镜像、跨网传文件、在大屏上浏览 PPT 与 PDF、投网页，也能直接播放百度网盘等主流网盘的分享链接。
@@ -69,6 +71,8 @@ hippy-tv         Native 层运行库，基于 Hippy 2.8.2 针对电视设备优�
 ```
 xycast/
 ├── index.html       产品首页（简体 / 繁体 / English 三语可切换）
+├── README.md        简体中文说明（本文件）
+├── README.en.md     English README
 ├── docs/scope.md    开源边界判定规则
 ├── LICENSE          Apache License 2.0
 ├── NOTICE           上游与第三方声明
